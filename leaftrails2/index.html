@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LeafTrails</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              'eco-green': {
+                light: '#6EE7B7',
+                DEFAULT: '#34D399',
+                dark: '#10B981',
+              },
+              'eco-blue': {
+                light: '#7DD3FC',
+                DEFAULT: '#38BDF8',
+                dark: '#0EA5E9',
+              },
+            },
+            animation: {
+              'fade-in': 'fadeIn 0.5s ease-in-out',
+              'slide-in': 'slideIn 0.5s ease-in-out',
+            },
+            keyframes: {
+              fadeIn: {
+                '0%': { opacity: '0' },
+                '100%': { opacity: '1' },
+              },
+              slideIn: {
+                '0%': { transform: 'translateY(20px)', opacity: '0' },
+                '100%': { transform: 'translateY(0)', opacity: '1' },
+              },
+            },
+          },
+        },
+      }
+    </script>
+  <!-- Added Babel for in-browser JSX/TSX transpilation -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "recharts": "https://aistudiocdn.com/recharts@^3.2.0",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.17.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-gray-100 dark:bg-gray-900">
+    <div id="frontpage-container" class="min-h-screen font-sans antialiased text-gray-800 bg-gray-50 dark:bg-gray-900 dark:text-gray-200">
+        <!-- Header -->
+        <header class="absolute top-0 left-0 right-0 z-10 p-4 bg-transparent">
+            <div class="container flex items-center justify-between mx-auto">
+                <div class="flex items-center gap-2">
+                    <img src="https://tse1.mm.bing.net/th/id/OIP.6F921OB__R0_GdoBZ-sDwgHaFi?pid=Api&P=0&h=180" alt="LeafTrails Logo" class="w-8 h-8 object-contain" />
+                    <span class="text-xl font-bold text-gray-800 dark:text-white">LeafTrails</span>
+                </div>
+                <button id="get-started-header-btn" class="hidden px-5 py-2 font-semibold text-white transition-colors duration-300 rounded-md sm:block bg-eco-green hover:bg-eco-green-dark focus:outline-none focus:ring-2 focus:ring-eco-green-dark focus:ring-offset-2 dark:focus:ring-offset-gray-900">
+                    Get Started
+                </button>
+            </div>
+        </header>
+
+        <main>
+            <!-- Hero Section -->
+            <section class="relative flex items-center justify-center min-h-screen px-4 pt-20 pb-10 text-center bg-white dark:bg-gray-800/50">
+                <div class="absolute inset-0 opacity-10 dark:opacity-20" style="background-image: url(&quot;data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2310b981' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E&quot;);"></div>
+                <div class="relative z-10 max-w-3xl animate-fade-in">
+                    <h1 class="text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl md:text-6xl dark:text-white">
+                        Travel Smart. <span class="text-eco-green-dark dark:text-eco-green-light">Live Green.</span>
+                    </h1>
+                    <p class="max-w-xl mx-auto mt-6 text-lg text-gray-600 dark:text-gray-300">
+                        Your personal guide to sustainable travel. Find the most eco-friendly routes, reduce your carbon footprint, and join a community making a difference.
+                    </p>
+                    <button id="get-started-btn" class="px-8 py-4 mt-10 text-lg font-bold text-white transition-transform duration-200 transform rounded-full shadow-xl bg-eco-green hover:bg-eco-green-dark focus:outline-none focus:ring-4 focus:ring-eco-green/50 active:scale-95 hover:scale-105">
+                        Start Your Green Journey
+                    </button>
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <section class="py-16 bg-gray-100 sm:py-24 dark:bg-gray-900">
+                <div class="container px-4 mx-auto">
+                    <div class="max-w-xl mx-auto mb-12 text-center">
+                        <h2 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl dark:text-white">Why Choose LeafTrails?</h2>
+                        <p class="mt-4 text-lg text-gray-600 dark:text-gray-400">
+                            We make sustainable travel simple, rewarding, and accessible for everyone.
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-1 gap-10 md:grid-cols-3">
+                        <div class="p-8 text-center transition-transform duration-300 transform bg-white rounded-lg shadow-lg dark:bg-gray-800 hover:-translate-y-2">
+                            <div class="inline-flex items-center justify-center w-16 h-16 mb-5 text-white rounded-full bg-eco-green">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><path d="M12 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"></path><path d="M12 12v-2"></path><path d="M12 7V5"></path><path d="m14.12 8.88.7-.7"></path><path d="m7.18 8.88.7.7"></path></svg>
+                            </div>
+                            <h3 class="mb-2 text-xl font-bold text-gray-900 dark:text-white">Eco-Friendly Routes</h3>
+                            <p class="text-gray-600 dark:text-gray-400">Compare walking, cycling, public transit, and car routes to find the greenest option for your journey.</p>
+                        </div>
+                        <div class="p-8 text-center transition-transform duration-300 transform bg-white rounded-lg shadow-lg dark:bg-gray-800 hover:-translate-y-2">
+                            <div class="inline-flex items-center justify-center w-16 h-16 mb-5 text-white rounded-full bg-eco-green">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="m18 9-5 5-4-4-3 3"></path></svg>
+                            </div>
+                            <h3 class="mb-2 text-xl font-bold text-gray-900 dark:text-white">Track Your Impact</h3>
+                            <p class="text-gray-600 dark:text-gray-400">See your CO2 savings and track your progress over time. Every green trip makes a difference!</p>
+                        </div>
+                        <div class="p-8 text-center transition-transform duration-300 transform bg-white rounded-lg shadow-lg dark:bg-gray-800 hover:-translate-y-2">
+                            <div class="inline-flex items-center justify-center w-16 h-16 mb-5 text-white rounded-full bg-eco-green">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+                            </div>
+                            <h3 class="mb-2 text-xl font-bold text-gray-900 dark:text-white">Earn Rewards</h3>
+                            <p class="text-gray-600 dark:text-gray-400">Collect eco-points, unlock achievements, and climb the leaderboard as you make sustainable choices.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="py-8 bg-white dark:bg-gray-800">
+            <div class="container px-4 mx-auto text-center text-gray-500 dark:text-gray-400">
+                <p>&copy; 2024 LeafTrails. All Rights Reserved.</p>
+            </div>
+        </footer>
+    </div>
+    <div id="root" class="hidden"></div>
+    <script type="text/babel" data-type="module" src="/index.tsx"></script>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
